@@ -106,6 +106,23 @@ describe('migrateEntry', () => {
     expect(migrated.mitigationStrategy).toBe('安裝自動灑水系統');
   });
 
+  it('re-reads STRIDE from the preset so a library fix reaches saved registers', () => {
+    // STRIDE is not user-editable, so a stored tag is only ever a stale copy.
+    const stale: ThreatEntry = {
+      ...legacyEntry('web-application-attack', 'cyber'),
+      // Deliberately a value no version of the library has used, so the test can
+      // only pass if the tag is re-read rather than kept.
+      stride: ['repudiation'],
+    };
+    expect(migrateEntry(stale).stride).toEqual(
+      THREAT_PRESETS.find((p) => p.id === 'web-application-attack')!.stride
+    );
+  });
+
+  it('leaves STRIDE absent on a custom entry rather than inventing it', () => {
+    expect(migrateEntry(legacyEntry('my-own-threat', 'custom')).stride).toBeUndefined();
+  });
+
   it('does not overwrite tags an entry already carries', () => {
     const entry: ThreatEntry = {
       ...legacyEntry('fire', 'physical'),
@@ -214,7 +231,8 @@ describe('taxonomyLabels', () => {
     expect(labels.category).toBe('Cyber Attack');
     expect(labels.source).toBe('Adversarial');
     expect(labels.pillars).toBe('Technology, Process');
-    expect(labels.stride).toBe('T, D');
+    // Modern ransomware steals data before encrypting it (double extortion), so I.
+    expect(labels.stride).toBe('T, I, D');
   });
 
   it('renders every axis in Traditional Chinese', () => {
@@ -290,6 +308,38 @@ describe('preset library integrity', () => {
     for (const preset of THREAT_PRESETS) {
       if (!preset.stride) continue;
       expect(new Set(preset.stride).size, `${preset.id} repeats a STRIDE class`).toBe(preset.stride.length);
+    }
+  });
+
+  it('lists STRIDE tags in S-T-R-I-D-E order, so exports read the same way everywhere', () => {
+    // The export joins tags in stored order; "D, T" next to "T, D" in one class
+    // spreadsheet reads as two different classifications.
+    const order = Object.keys(STRIDE_LABELS);
+    for (const preset of THREAT_PRESETS) {
+      if (!preset.stride) continue;
+      const sorted = [...preset.stride].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      expect(preset.stride, `${preset.id} is out of STRIDE order`).toEqual(sorted);
+    }
+  });
+
+  it('tags the STRIDE classes each cyber preset directly achieves', () => {
+    // Each line is a class the threat plainly achieves and the preset once lacked.
+    const expected: Record<string, string> = {
+      'web-application-attack': 'S, T, I, E', // XSS steals sessions; SQLi reads and alters data
+      'ransomware': 'T, I, D',                // double extortion exfiltrates first
+      'phishing': 'S, I',                     // credential harvesting is disclosure
+      'social-engineering': 'S, I',
+      'zero-day-exploit': 'T, I, D, E',
+      'unpatched-exploitation': 'T, I, D, E', // same exploit, a patch merely exists
+      'cyber-attack': 'S, T, R, I, D, E',     // "general" covers all six
+      'malware-infection': 'T, I, D, E',
+      'advanced-persistent-threat': 'S, T, R, I, E',
+      'wireless-attack': 'S, T, I, D',        // rogue AP enables man-in-the-middle; deauth floods
+      'malicious-insider': 'T, R, I, D, E',   // sabotage and covering tracks
+    };
+    for (const [id, letters] of Object.entries(expected)) {
+      const preset = THREAT_PRESETS.find((p) => p.id === id)!;
+      expect(preset.stride!.map((s) => STRIDE_LABELS[s].short).join(', '), id).toBe(letters);
     }
   });
 

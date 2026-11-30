@@ -32,10 +32,15 @@ const CURRENT_CATEGORIES: ReadonlySet<string> = new Set<string>([...CATEGORY_ORD
 /**
  * Bring one entry up to the current taxonomy.
  *
- * Tags the caller already set are never overwritten — a user who reclassified
- * `fire` as arson keeps that judgement. Tags are only ever backfilled where the
- * entry has none, and only from a preset that actually matches the id: nothing is
- * invented for a threat the library has never heard of.
+ * Source and pillar tags the caller already set are never overwritten — a user who
+ * reclassified `fire` as arson keeps that judgement. They are only ever backfilled
+ * where the entry has none, and only from a preset that actually matches the id:
+ * nothing is invented for a threat the library has never heard of.
+ *
+ * STRIDE is different. The UI offers no way to edit it, so on a preset entry it is
+ * a copy of library data, never a user judgement. It is always re-read from the
+ * preset, so a correction to the library reaches registers saved, shared or
+ * exported before the correction instead of leaving stale tags behind.
  */
 export function migrateEntry(entry: ThreatEntry): ThreatEntry {
   const preset = PRESET_BY_ID.get(entry.id);
@@ -53,7 +58,7 @@ export function migrateEntry(entry: ThreatEntry): ThreatEntry {
     category,
     source: entry.source ?? preset.source,
     pillars: entry.pillars ?? preset.pillars,
-    stride: entry.stride ?? preset.stride,
+    stride: preset.stride,
   };
 }
 
@@ -85,7 +90,7 @@ export function searchPresets(query: string): ThreatPreset[] {
  * Bumped whenever the taxonomy changes shape. Zustand runs `migrate` for any
  * persisted state below this version.
  */
-export const TAXONOMY_SCHEMA_VERSION = 1;
+export const TAXONOMY_SCHEMA_VERSION = 2;
 
 /**
  * Bring localStorage-persisted state up to the current taxonomy.

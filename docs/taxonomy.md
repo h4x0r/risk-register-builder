@@ -39,6 +39,21 @@ So STRIDE is applied as an **optional per-entry lens**, and
 `infrastructure`, `compliance`) where a STRIDE tag would be a category error. A test
 enforces it — if someone tags a typhoon with `dos`, the suite goes red.
 
+### How a preset's STRIDE tags are chosen
+
+Tag every class the threat, in its usual form, directly achieves against the
+system or its data, and list the tags in S-T-R-I-D-E order. Two tests enforce the
+order and pin the cyber presets.
+
+Students rate threats and propose controls; they do not edit taxonomy tags. A
+wrong tag on a preset therefore appears in every register that uses it and looks
+like the student's own classification. For that reason STRIDE on a preset entry
+is always re-read from the library on every share-link decode, and on browser
+reload whenever `TAXONOMY_SCHEMA_VERSION` is bumped (it is 2 for this fix), so a
+correction reaches registers saved before it. Bump the version with any later
+STRIDE correction. Source and pillar tags keep the
+old behaviour (backfilled only where absent). Custom entries carry no STRIDE.
+
 ## Why the scoring is FAIR-informed but is not FAIR
 
 FAIR (Factor Analysis of Information Risk; The Open Group O-RA/O-RT) is a
