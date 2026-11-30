@@ -14,6 +14,14 @@ import {
  * threat source and its People/Process/Technology pillars; STRIDE is applied only
  * where the threat acts on an information system or the data it holds.
  *
+ * STRIDE tagging rule: tag every class the threat, in its usual form, directly
+ * achieves against the system or its data, and list the tags in S-T-R-I-D-E
+ * order. An entry missing a class it plainly achieves teaches the wrong thing:
+ * SQL injection and XSS disclose data (I) and steal sessions (S); modern
+ * ransomware exfiltrates before it encrypts (I); phishing harvests credentials (I).
+ * Students do not edit these tags, so an error here is copied into every
+ * register that uses the preset.
+ *
  * The ten ids present before the taxonomy expansion are preserved verbatim
  * (typhoon-storm-surge, heavy-rain-flooding, power-outage, elevator-failure, fire,
  * gas-leak, civil-unrest, cyber-attack, lone-wolf, intrusion) so that share links
@@ -62,34 +70,34 @@ export const THREAT_PRESETS: ThreatPreset[] = [
   { id: 'drone-incursion', nameZh: '無人機入侵', nameEn: 'Unauthorised Drone Incursion', category: 'physical', source: 'adversarial', pillars: ['technology', 'process'] },
 
   // ── 人員與內部威脅 (People & Insider Threat) ──────────────────────────
-  { id: 'malicious-insider', nameZh: '惡意內部人員', nameEn: 'Malicious Insider', category: 'personnel', source: 'adversarial', pillars: ['people', 'process'], stride: ['tampering', 'infoDisclosure', 'elevation'] },
-  { id: 'insider-collusion', nameZh: '內部串謀舞弊', nameEn: 'Insider Collusion / Fraud', category: 'personnel', source: 'adversarial', pillars: ['people', 'process'], stride: ['repudiation', 'tampering'] },
+  { id: 'malicious-insider', nameZh: '惡意內部人員', nameEn: 'Malicious Insider', category: 'personnel', source: 'adversarial', pillars: ['people', 'process'], stride: ['tampering', 'repudiation', 'infoDisclosure', 'dos', 'elevation'] },
+  { id: 'insider-collusion', nameZh: '內部串謀舞弊', nameEn: 'Insider Collusion / Fraud', category: 'personnel', source: 'adversarial', pillars: ['people', 'process'], stride: ['tampering', 'repudiation'] },
   { id: 'negligent-insider', nameZh: '員工疏忽及人為錯誤', nameEn: 'Negligent Insider / Human Error', category: 'personnel', source: 'accidental', pillars: ['people', 'process'], stride: ['infoDisclosure'] },
-  { id: 'social-engineering', nameZh: '社交工程', nameEn: 'Social Engineering (Pretexting / Vishing)', category: 'personnel', source: 'adversarial', pillars: ['people'], stride: ['spoofing'] },
+  { id: 'social-engineering', nameZh: '社交工程', nameEn: 'Social Engineering (Pretexting / Vishing)', category: 'personnel', source: 'adversarial', pillars: ['people'], stride: ['spoofing', 'infoDisclosure'] },
   { id: 'workplace-violence', nameZh: '工作場所暴力', nameEn: 'Workplace Violence', category: 'personnel', source: 'adversarial', pillars: ['people', 'process'] },
   { id: 'unsafe-work-practice', nameZh: '不安全工作行為', nameEn: 'Unsafe Work Practices', category: 'personnel', source: 'accidental', pillars: ['people', 'process'] },
   { id: 'key-person-dependency', nameZh: '關鍵人員依賴', nameEn: 'Key Person Dependency', category: 'personnel', source: 'structural', pillars: ['people', 'process'] },
   { id: 'staff-shortage', nameZh: '人手短缺及流失', nameEn: 'Staff Shortage / Attrition', category: 'personnel', source: 'structural', pillars: ['people', 'process'] },
   { id: 'industrial-action', nameZh: '勞資糾紛及罷工', nameEn: 'Industrial Action / Strike', category: 'personnel', source: 'adversarial', pillars: ['people', 'process'] },
   { id: 'screening-failure', nameZh: '背景審查不足', nameEn: 'Inadequate Background Screening', category: 'personnel', source: 'structural', pillars: ['people', 'process'] },
-  { id: 'leaver-access-retained', nameZh: '離職人員權限未撤銷', nameEn: 'Retained Access After Departure', category: 'personnel', source: 'structural', pillars: ['people', 'process'], stride: ['elevation', 'infoDisclosure'] },
+  { id: 'leaver-access-retained', nameZh: '離職人員權限未撤銷', nameEn: 'Retained Access After Departure', category: 'personnel', source: 'structural', pillars: ['people', 'process'], stride: ['infoDisclosure', 'elevation'] },
 
   // ── 網絡攻擊 (Cyber Attack) ───────────────────────────────────────────
-  { id: 'cyber-attack', nameZh: '網絡攻擊', nameEn: 'Cyber Attack (General)', category: 'cyber', source: 'adversarial', pillars: ['technology', 'process'], stride: ['spoofing', 'tampering', 'infoDisclosure', 'dos', 'elevation'] },
-  { id: 'ransomware', nameZh: '勒索軟件', nameEn: 'Ransomware', category: 'cyber', source: 'adversarial', pillars: ['technology', 'process'], stride: ['tampering', 'dos'] },
-  { id: 'phishing', nameZh: '網絡釣魚', nameEn: 'Phishing', category: 'cyber', source: 'adversarial', pillars: ['people', 'technology'], stride: ['spoofing'] },
+  { id: 'cyber-attack', nameZh: '網絡攻擊', nameEn: 'Cyber Attack (General)', category: 'cyber', source: 'adversarial', pillars: ['technology', 'process'], stride: ['spoofing', 'tampering', 'repudiation', 'infoDisclosure', 'dos', 'elevation'] },
+  { id: 'ransomware', nameZh: '勒索軟件', nameEn: 'Ransomware', category: 'cyber', source: 'adversarial', pillars: ['technology', 'process'], stride: ['tampering', 'infoDisclosure', 'dos'] },
+  { id: 'phishing', nameZh: '網絡釣魚', nameEn: 'Phishing', category: 'cyber', source: 'adversarial', pillars: ['people', 'technology'], stride: ['spoofing', 'infoDisclosure'] },
   { id: 'business-email-compromise', nameZh: '商業電郵詐騙', nameEn: 'Business Email Compromise', category: 'cyber', source: 'adversarial', pillars: ['people', 'process'], stride: ['spoofing'] },
   { id: 'deepfake-fraud', nameZh: '人工智能深偽詐騙', nameEn: 'AI Deepfake-Enabled Fraud', category: 'cyber', source: 'adversarial', pillars: ['people', 'process'], stride: ['spoofing'] },
-  { id: 'malware-infection', nameZh: '惡意軟件感染', nameEn: 'Malware Infection', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['tampering'] },
+  { id: 'malware-infection', nameZh: '惡意軟件感染', nameEn: 'Malware Infection', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['tampering', 'infoDisclosure', 'dos', 'elevation'] },
   { id: 'ddos', nameZh: '分散式阻斷服務攻擊', nameEn: 'Distributed Denial of Service', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['dos'] },
-  { id: 'web-application-attack', nameZh: '網頁應用程式攻擊', nameEn: 'Web Application Attack (Injection / XSS)', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['tampering', 'elevation'] },
+  { id: 'web-application-attack', nameZh: '網頁應用程式攻擊', nameEn: 'Web Application Attack (Injection / XSS)', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['spoofing', 'tampering', 'infoDisclosure', 'elevation'] },
   { id: 'credential-stuffing', nameZh: '撞庫攻擊', nameEn: 'Credential Stuffing', category: 'cyber', source: 'adversarial', pillars: ['technology', 'people'], stride: ['spoofing'] },
-  { id: 'account-takeover', nameZh: '帳戶盜用', nameEn: 'Account Takeover', category: 'cyber', source: 'adversarial', pillars: ['technology', 'people'], stride: ['spoofing', 'elevation'] },
+  { id: 'account-takeover', nameZh: '帳戶盜用', nameEn: 'Account Takeover', category: 'cyber', source: 'adversarial', pillars: ['technology', 'people'], stride: ['spoofing', 'infoDisclosure', 'elevation'] },
   { id: 'privilege-escalation', nameZh: '權限提升攻擊', nameEn: 'Privilege Escalation', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['elevation'] },
-  { id: 'zero-day-exploit', nameZh: '零日漏洞攻擊', nameEn: 'Zero-Day Exploit', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['tampering', 'elevation'] },
-  { id: 'unpatched-exploitation', nameZh: '利用未修補漏洞', nameEn: 'Exploitation of Unpatched Vulnerability', category: 'cyber', source: 'adversarial', pillars: ['technology', 'process'], stride: ['elevation'] },
-  { id: 'advanced-persistent-threat', nameZh: '進階持續威脅', nameEn: 'Advanced Persistent Threat', category: 'cyber', source: 'adversarial', pillars: ['technology', 'process'], stride: ['spoofing', 'tampering', 'infoDisclosure', 'elevation'] },
-  { id: 'wireless-attack', nameZh: '無線網絡攻擊', nameEn: 'Rogue Access Point / Wireless Attack', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['spoofing', 'infoDisclosure'] },
+  { id: 'zero-day-exploit', nameZh: '零日漏洞攻擊', nameEn: 'Zero-Day Exploit', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['tampering', 'infoDisclosure', 'dos', 'elevation'] },
+  { id: 'unpatched-exploitation', nameZh: '利用未修補漏洞', nameEn: 'Exploitation of Unpatched Vulnerability', category: 'cyber', source: 'adversarial', pillars: ['technology', 'process'], stride: ['tampering', 'infoDisclosure', 'dos', 'elevation'] },
+  { id: 'advanced-persistent-threat', nameZh: '進階持續威脅', nameEn: 'Advanced Persistent Threat', category: 'cyber', source: 'adversarial', pillars: ['technology', 'process'], stride: ['spoofing', 'tampering', 'repudiation', 'infoDisclosure', 'elevation'] },
+  { id: 'wireless-attack', nameZh: '無線網絡攻擊', nameEn: 'Rogue Access Point / Wireless Attack', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['spoofing', 'tampering', 'infoDisclosure', 'dos'] },
   { id: 'ot-iot-compromise', nameZh: '物聯網及營運技術系統入侵', nameEn: 'IoT / OT System Compromise', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['tampering', 'dos'] },
   { id: 'cryptojacking', nameZh: '加密貨幣挖礦劫持', nameEn: 'Cryptojacking', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['dos'] },
   { id: 'website-defacement', nameZh: '網站被竄改', nameEn: 'Website Defacement', category: 'cyber', source: 'adversarial', pillars: ['technology'], stride: ['tampering'] },
@@ -108,11 +116,11 @@ export const THREAT_PRESETS: ThreatPreset[] = [
   { id: 'excessive-access', nameZh: '權限過度授予', nameEn: 'Excessive Access Rights', category: 'information', source: 'structural', pillars: ['process', 'technology'], stride: ['elevation'] },
   { id: 'shadow-it', nameZh: '影子資訊科技', nameEn: 'Shadow IT / Unsanctioned Cloud Use', category: 'information', source: 'accidental', pillars: ['people', 'process'], stride: ['infoDisclosure'] },
   { id: 'audit-log-gap', nameZh: '審計日誌缺失', nameEn: 'Inadequate Audit Logging', category: 'information', source: 'structural', pillars: ['technology', 'process'], stride: ['repudiation'] },
-  { id: 'weak-cryptography', nameZh: '加密措施不足', nameEn: 'Weak or Absent Encryption', category: 'information', source: 'structural', pillars: ['technology'], stride: ['infoDisclosure', 'tampering'] },
+  { id: 'weak-cryptography', nameZh: '加密措施不足', nameEn: 'Weak or Absent Encryption', category: 'information', source: 'structural', pillars: ['technology'], stride: ['tampering', 'infoDisclosure'] },
 
   // ── 技術與系統故障 (Technology & System Failure) ──────────────────────
   { id: 'hardware-failure', nameZh: '硬件故障', nameEn: 'Hardware Failure', category: 'technology', source: 'structural', pillars: ['technology'], stride: ['dos'] },
-  { id: 'software-defect', nameZh: '軟件缺陷', nameEn: 'Software Defect', category: 'technology', source: 'structural', pillars: ['technology'], stride: ['dos', 'tampering'] },
+  { id: 'software-defect', nameZh: '軟件缺陷', nameEn: 'Software Defect', category: 'technology', source: 'structural', pillars: ['technology'], stride: ['tampering', 'dos'] },
   { id: 'network-failure', nameZh: '網絡設備故障', nameEn: 'Network Equipment Failure', category: 'technology', source: 'structural', pillars: ['technology'], stride: ['dos'] },
   { id: 'storage-failure', nameZh: '儲存系統故障', nameEn: 'Storage System Failure', category: 'technology', source: 'structural', pillars: ['technology'], stride: ['dos'] },
   { id: 'database-corruption', nameZh: '資料庫損毀', nameEn: 'Database Corruption', category: 'technology', source: 'structural', pillars: ['technology'], stride: ['tampering', 'dos'] },
@@ -120,7 +128,7 @@ export const THREAT_PRESETS: ThreatPreset[] = [
   { id: 'capacity-exhaustion', nameZh: '系統容量耗盡', nameEn: 'System Capacity Exhaustion', category: 'technology', source: 'structural', pillars: ['technology', 'process'], stride: ['dos'] },
   { id: 'misconfiguration', nameZh: '系統組態錯誤', nameEn: 'Misconfiguration / Configuration Drift', category: 'technology', source: 'accidental', pillars: ['technology', 'process'], stride: ['infoDisclosure', 'elevation'] },
   { id: 'failed-change', nameZh: '變更或部署失敗', nameEn: 'Failed Change / Deployment', category: 'technology', source: 'accidental', pillars: ['process', 'technology'], stride: ['dos'] },
-  { id: 'legacy-end-of-life', nameZh: '過時或終止支援系統', nameEn: 'Legacy / End-of-Life Systems', category: 'technology', source: 'structural', pillars: ['technology', 'process'], stride: ['elevation'] },
+  { id: 'legacy-end-of-life', nameZh: '過時或終止支援系統', nameEn: 'Legacy / End-of-Life Systems', category: 'technology', source: 'structural', pillars: ['technology', 'process'], stride: ['tampering', 'infoDisclosure', 'dos', 'elevation'] },
   { id: 'integration-failure', nameZh: '系統整合失敗', nameEn: 'System Integration Failure', category: 'technology', source: 'structural', pillars: ['technology', 'process'], stride: ['dos'] },
 
   // ── 營運與流程 (Operational & Process) ────────────────────────────────
@@ -138,8 +146,8 @@ export const THREAT_PRESETS: ThreatPreset[] = [
 
   // ── 第三方與供應鏈 (Third Party & Supply Chain) ───────────────────────
   { id: 'vendor-breach', nameZh: '供應商資料外洩', nameEn: 'Vendor Data Breach', category: 'supplychain', source: 'adversarial', pillars: ['process', 'technology'], stride: ['infoDisclosure'] },
-  { id: 'software-supply-chain-attack', nameZh: '軟件供應鏈攻擊', nameEn: 'Software Supply Chain Attack', category: 'supplychain', source: 'adversarial', pillars: ['technology', 'process'], stride: ['tampering', 'elevation'] },
-  { id: 'hardware-supply-chain-tampering', nameZh: '硬件供應鏈植入', nameEn: 'Hardware Supply Chain Tampering', category: 'supplychain', source: 'adversarial', pillars: ['technology', 'process'], stride: ['tampering'] },
+  { id: 'software-supply-chain-attack', nameZh: '軟件供應鏈攻擊', nameEn: 'Software Supply Chain Attack', category: 'supplychain', source: 'adversarial', pillars: ['technology', 'process'], stride: ['tampering', 'infoDisclosure', 'elevation'] },
+  { id: 'hardware-supply-chain-tampering', nameZh: '硬件供應鏈植入', nameEn: 'Hardware Supply Chain Tampering', category: 'supplychain', source: 'adversarial', pillars: ['technology', 'process'], stride: ['tampering', 'infoDisclosure'] },
   { id: 'vendor-insolvency', nameZh: '供應商倒閉', nameEn: 'Vendor Insolvency / Failure', category: 'supplychain', source: 'structural', pillars: ['process'] },
   { id: 'outsourced-service-outage', nameZh: '外判服務中斷', nameEn: 'Outsourced Service Outage', category: 'supplychain', source: 'structural', pillars: ['process', 'technology'], stride: ['dos'] },
   { id: 'sla-non-performance', nameZh: '服務水平協議未達標', nameEn: 'SLA Non-Performance', category: 'supplychain', source: 'structural', pillars: ['process'] },
