@@ -1,0 +1,52 @@
+Risk Register Builder
+Copyright 2025-2026 Albert Hui (許君泰)
+
+This product includes software developed by Albert Hui / Security Ronin Ltd.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+--------------------------------------------------------------------------------
+SCOPE OF THE LICENCE — ONE CARVE-OUT
+--------------------------------------------------------------------------------
+
+The Apache License, Version 2.0 applies to this repository's source code:
+application code, UI components, state management, export modules, tests and
+configuration.
+
+It does NOT apply to the teaching content. The explanatory text in
+`src/lib/education.ts` and the matching strings under the `education*` keys in
+`src/lib/i18n.ts` are original authored work:
+
+    Copyright © 2026 Albert Hui (許君泰). All rights reserved.
+
+No licence is granted to reproduce, redistribute, or create derivative works of
+that teaching text, except as required to run this software unmodified.
+
+--------------------------------------------------------------------------------
+CITED STANDARDS AND THIRD-PARTY MATERIAL
+--------------------------------------------------------------------------------
+
+The taxonomy in `docs/taxonomy.md` and the teaching content cite published
+standards, which remain the copyright of their respective publishers:
+
+    ISO/IEC 27005          ISO
+    NIST SP 800-30 Rev. 1  NIST (US Government work)
+    STRIDE                 Microsoft (Garg & Kohnfelder)
+    ISO 31000              ISO
+    The Orange Book        HM Treasury
+    EPSS                   FIRST
+    KEV catalog            CISA (US Government work)
+
+Short quotations are made for identification, comparison and critical comment.
+They are not relicensed by this project.
+
+--------------------------------------------------------------------------------
+NO THIRD-PARTY COURSE MATERIAL
+--------------------------------------------------------------------------------
+
+This repository contains no lecture slides, assignment briefs, presentation
+templates, or other courseware from any educational institution. Material of
+that kind was used during development and has been removed from the repository
+and from its entire version history.
+
+To report material that should not be here, open an issue or contact
+info@securityronin.com.
